@@ -1,0 +1,65 @@
+{
+  "neurology": {
+    "name": "Neurology – Headache / General",
+    "questions": [
+      {"q": "Patient name & age", "keywords": ["name", "age", "years old"]},
+      {"q": "Chief complaint & onset", "keywords": ["what brings", "problem", "complaint", "started", "since", "how long"]},
+      {"q": "Site & character of pain", "keywords": ["where", "side", "throbbing", "pressing", "location", "behind the eye"]},
+      {"q": "Duration & frequency of episodes", "keywords": ["how often", "frequency", "times a week", "how long does", "episode", "lasts"]},
+      {"q": "Nausea / vomiting", "keywords": ["nausea", "nauseous", "vomit"]},
+      {"q": "Photophobia / phonophobia", "keywords": ["light", "sound", "noise"]},
+      {"q": "Aura / visual symptoms", "keywords": ["aura", "zigzag", "flashing", "vision", "double vision"]},
+      {"q": "Red flags: weakness, numbness, fever, neck stiffness", "keywords": ["weakness", "numbness", "fever", "neck stiffness", "neck"]},
+      {"q": "Triggers", "keywords": ["trigger", "worse", "skip meals", "stress", "sleep"]},
+      {"q": "Current medications / analgesic use", "keywords": ["taking any", "medicine", "medication", "tablet", "painkiller"]},
+      {"q": "Past history (DM / HTN / thyroid)", "keywords": ["diabetes", "blood pressure", "thyroid", "history"]},
+      {"q": "Family history", "keywords": ["family", "mother", "father", "anyone in your family"]},
+      {"q": "Drug allergies", "keywords": ["allerg"]},
+      {"q": "Sleep, caffeine & lifestyle", "keywords": ["sleep", "coffee", "tea", "caffeine", "screen"]},
+      {"q": "Vitals recorded (BP, pulse, temp)", "keywords": ["blood pressure is", "bp is", "pulse", "temperature"]},
+      {"q": "Neurological examination", "keywords": ["cranial nerve", "reflex", "power", "plantar", "examination", "fundus"]},
+      {"q": "Diagnosis explained", "keywords": ["looks like", "diagnosis", "suggestive", "consistent with", "you have"]},
+      {"q": "Prescription explained", "keywords": ["prescrib", "mg", "twice a day", "once a day", "take"]},
+      {"q": "Investigations ordered", "keywords": ["mri", "ct", "eeg", "cbc", "test", "scan"]},
+      {"q": "Follow-up scheduled", "keywords": ["come back", "follow up", "follow-up", "review"]}
+    ]
+  },
+  "neurology_seizure": {
+    "name": "Neurology – Seizure / Epilepsy",
+    "questions": [
+      {"q": "Patient name & age", "keywords": ["name", "age", "years old"]},
+      {"q": "Description of the episode (eyewitness)", "keywords": ["what happened", "describe", "jerking", "fell", "eyewitness", "saw"]},
+      {"q": "Loss of consciousness / duration", "keywords": ["conscious", "passed out", "how long", "minutes"]},
+      {"q": "Tongue bite / incontinence", "keywords": ["tongue", "urine", "incontinence", "wet"]},
+      {"q": "Post-ictal confusion", "keywords": ["confus", "after the episode", "drowsy", "sleepy"]},
+      {"q": "Triggers (sleep deprivation, alcohol, missed doses)", "keywords": ["sleep", "alcohol", "missed", "trigger"]},
+      {"q": "Previous seizures / febrile seizures", "keywords": ["before", "previous", "childhood", "febrile"]},
+      {"q": "Head injury / birth history", "keywords": ["head injury", "birth", "accident"]},
+      {"q": "Current anti-epileptic drugs & compliance", "keywords": ["levetiracetam", "valproate", "medicine", "taking", "missed"]},
+      {"q": "Family history of epilepsy", "keywords": ["family", "mother", "father"]},
+      {"q": "Driving / occupation safety", "keywords": ["drive", "driving", "work", "swim"]},
+      {"q": "Neurological examination", "keywords": ["examination", "reflex", "power", "plantar"]},
+      {"q": "Diagnosis explained", "keywords": ["looks like", "diagnosis", "epilepsy", "seizure disorder"]},
+      {"q": "EEG / MRI ordered", "keywords": ["eeg", "mri"]},
+      {"q": "Prescription & seizure first-aid advice", "keywords": ["prescrib", "mg", "side", "first aid", "turn"]},
+      {"q": "Follow-up scheduled", "keywords": ["come back", "follow up", "review"]}
+    ]
+  },
+  "general": {
+    "name": "General Medicine",
+    "questions": [
+      {"q": "Patient name & age", "keywords": ["name", "age", "years old"]},
+      {"q": "Chief complaint & duration", "keywords": ["what brings", "problem", "since", "how long"]},
+      {"q": "Associated symptoms", "keywords": ["fever", "cough", "pain", "vomit", "any other"]},
+      {"q": "Past medical history", "keywords": ["diabetes", "blood pressure", "thyroid", "history"]},
+      {"q": "Current medications", "keywords": ["taking any", "medicine", "medication"]},
+      {"q": "Allergies", "keywords": ["allerg"]},
+      {"q": "Vitals recorded", "keywords": ["blood pressure is", "pulse", "temperature", "oxygen"]},
+      {"q": "Examination", "keywords": ["examination", "examine", "chest is clear", "abdomen"]},
+      {"q": "Diagnosis explained", "keywords": ["looks like", "diagnosis", "you have"]},
+      {"q": "Prescription explained", "keywords": ["prescrib", "mg", "take"]},
+      {"q": "Investigations", "keywords": ["test", "cbc", "x-ray", "blood"]},
+      {"q": "Follow-up", "keywords": ["come back", "follow up", "review"]}
+    ]
+  }
+}

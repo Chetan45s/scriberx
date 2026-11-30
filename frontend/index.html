@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ScribeRx – AI Consultation Scribe</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">🩺</span><div><b>ScribeRx</b><small>AI scribe for long consultations</small></div></div>
+    <div class="status" id="status"><span class="dot"></span><span id="statusText">Connecting…</span></div>
+  </header>
+
+  <!-- Appointment bar -->
+  <section class="apptbar card">
+    <div class="field"><label>Patient name</label><input id="pName" placeholder="Auto-filled from conversation" /></div>
+    <div class="field sm"><label>Age</label><input id="pAge" placeholder="–" /></div>
+    <div class="field sm"><label>Gender</label>
+      <select id="pGender"><option value="">–</option><option>Female</option><option>Male</option><option>Other</option></select></div>
+    <div class="field"><label>Specialty checklist</label><select id="template"></select></div>
+    <div class="field sm"><label>Spoken language</label>
+      <select id="language">
+        <option value="auto">Auto-detect</option><option value="en">English</option><option value="hi">Hindi</option>
+        <option value="mr">Marathi</option><option value="ta">Tamil</option><option value="te">Telugu</option>
+        <option value="bn">Bengali</option><option value="gu">Gujarati</option><option value="kn">Kannada</option>
+        <option value="ml">Malayalam</option><option value="pa">Punjabi</option><option value="ur">Urdu</option>
+        <option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option>
+        <option value="ar">Arabic</option>
+      </select></div>
+    <div class="actions">
+      <button id="recBtn" class="btn primary big"><span class="recdot"></span><span id="recLabel">Start appointment</span></button>
+      <span class="timer" id="timer">00:00</span>
+      <canvas id="meter" width="80" height="28" title="Mic level"></canvas>
+    </div>
+  </section>
+
+  <main class="grid">
+    <!-- Checklist -->
+    <aside class="card col">
+      <div class="card-h"><h3>Consultation checklist</h3><span class="pill" id="checkCount">0/0</span></div>
+      <p class="hint">Ticks automatically as topics come up in the conversation.</p>
+      <ul id="checklist" class="checklist"></ul>
+      <div class="addq"><input id="newQ" placeholder="Add your own question…" /><button id="addQBtn" class="btn sm">Add</button></div>
+    </aside>
+
+    <!-- Transcript -->
+    <section class="card col">
+      <div class="card-h">
+        <h3>Live transcript</h3>
+        <div class="seg" id="speakerMode" title="Who is speaking now? Auto guesses per sentence.">
+          <button data-v="auto" class="on">Auto</button><button data-v="doctor">Doctor</button><button data-v="patient">Patient</button>
+        </div>
+      </div>
+      <div id="transcript" class="transcript">
+        <div class="empty" id="emptyState">
+          <div class="big-ico">🎙️</div>
+          <p><b>Start the appointment</b> to record the doctor–patient conversation.<br/>Whisper transcribes it live, in any language.</p>
+          <div class="empty-actions">
+            <button class="btn" id="demoBtn">▶ Simulate consultation</button>
+            <button class="btn" id="demoAudioBtn">🔊 Transcribe demo audio</button>
+            <label class="btn">⬆ Upload audio<input type="file" id="audioFile" accept="audio/*,video/*" hidden /></label>
+          </div>
+        </div>
+      </div>
+      <div class="manual">
+        <input id="manualLine" placeholder="Type a line (prefix with D: or P:) and press Enter…" />
+      </div>
+      <div class="foot">
+        <span id="queueInfo" class="muted"></span>
+        <div>
+          <button class="btn sm ghost" id="clearBtn">Clear</button>
+          <button class="btn sm" id="extractBtn">⟳ Re-extract</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Note form -->
+    <section class="card col wide">
+      <div class="card-h">
+        <h3>Clinical note <small id="engine" class="muted"></small></h3>
+        <div class="row-gap">
+          <span class="pill warn hidden" id="pausedPill" title="You edited the form; live auto-fill is paused">Live fill paused</span>
+          <button class="btn sm ghost" id="verifyAllBtn">Mark all verified</button>
+        </div>
+      </div>
+      <div id="summary" class="summary hidden"></div>
+      <form id="noteForm" class="note" autocomplete="off"></form>
+      <div class="foot sticky">
+        <span id="verifyInfo" class="muted">Review each section and tick ✓ to verify.</span>
+        <div class="row-gap">
+          <button class="btn" id="saveBtn">💾 Save visit</button>
+          <button class="btn primary" id="rxBtn" disabled>Confirm &amp; create Rx</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Prescription preview -->
+  <div class="modal hidden" id="rxModal">
+    <div class="modal-box">
+      <div class="modal-h"><h3>Prescription preview</h3>
+        <div class="row-gap"><button class="btn primary" id="printBtn">🖨 Print / PDF</button><button class="btn ghost" id="closeRx">✕</button></div>
+      </div>
+      <div id="rx" class="rx"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

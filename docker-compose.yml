@@ -1,0 +1,21 @@
+services:
+  scriberx:
+    build:
+      context: .
+      args:
+        WHISPER_MODEL: ${WHISPER_MODEL:-base}
+    container_name: scriberx
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - WHISPER_MODEL=${WHISPER_MODEL:-base}
+      - WHISPER_DEVICE=${WHISPER_DEVICE:-cpu}
+      - OLLAMA_URL=${OLLAMA_URL:-http://host.docker.internal:11434}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-llama3.2}
+      # Demo data lives in a temporary SQLite DB inside the container (no volume):
+      # auto-purged after VISIT_TTL_HOURS and wiped when the container is recreated.
+      - VISIT_TTL_HOURS=${VISIT_TTL_HOURS:-24}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

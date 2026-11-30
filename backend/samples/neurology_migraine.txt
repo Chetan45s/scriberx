@@ -1,0 +1,46 @@
+Doctor: Good morning. Please have a seat. Can you tell me your name and age?
+Patient: Good morning doctor. My name is Priya Sharma. I am 34 years old.
+Doctor: What brings you here today?
+Patient: I have been having severe headaches for the past 3 months. They have become more frequent in the last 2 weeks.
+Doctor: Where exactly is the pain?
+Patient: It is usually on the left side of my head, behind the eye. It is a throbbing pain.
+Doctor: How long does each episode last and how often do you get them?
+Patient: Each episode lasts around 6 to 8 hours. I get them about 3 to 4 times a week now.
+Doctor: Do you feel nauseous or vomit during the headache?
+Patient: Yes, I feel nauseous and sometimes I vomit when the pain is very bad.
+Doctor: Does light or sound bother you during the attack?
+Patient: Yes, bright light bothers me a lot. I have to lie down in a dark room.
+Doctor: Do you see any zigzag lines or flashing lights before the headache starts?
+Patient: No, nothing like that.
+Doctor: Any weakness, numbness, or double vision?
+Patient: No, I have not had any weakness or numbness.
+Doctor: Any fever or neck stiffness?
+Patient: No fever.
+Doctor: What do you think triggers it?
+Patient: It gets worse when I skip meals, when I don't sleep well, and when I work long hours on the laptop.
+Doctor: Are you taking any medicines for it right now?
+Patient: I have been taking paracetamol 500 mg whenever the pain starts, almost every other day. It doesn't help much.
+Doctor: Do you have diabetes, blood pressure or thyroid problems?
+Patient: No, I don't have any of those.
+Doctor: Does anyone in your family have similar headaches?
+Patient: Yes, my mother has migraine.
+Doctor: Any allergies to medicines?
+Patient: No, I don't have any allergies.
+Doctor: How many hours do you sleep and how much coffee do you drink?
+Patient: I sleep only 5 hours. I drink about 4 cups of coffee a day. I work as a software engineer.
+Doctor: Let me examine you. Your blood pressure is 122 by 80. Pulse is 78 per minute. Temperature is 98.4.
+Doctor: Your weight is 62 kg. Oxygen saturation is 99 percent.
+Doctor: On examination, the cranial nerves are normal. Power is 5 by 5 in all four limbs. Reflexes are normal and plantar is flexor on both sides.
+Doctor: Fundus examination is normal, no papilledema. There is no neck stiffness.
+Doctor: Based on your history and examination, this looks like migraine without aura. There is also likely some medication overuse headache because of the frequent paracetamol.
+Doctor: I am prescribing propranolol 20 mg twice a day for 3 months as a preventive medicine.
+Doctor: For the acute attack, take naproxen 500 mg only when the headache starts, not more than 2 tablets in a day.
+Doctor: You can also take domperidone 10 mg when you feel nauseous along with it.
+Doctor: Please stop taking paracetamol every other day.
+Doctor: I would like you to get an MRI brain to rule out any other cause, and a CBC and thyroid profile.
+Doctor: Avoid skipping meals, drink plenty of water, and try to sleep at least 7 to 8 hours.
+Doctor: Reduce your coffee to 1 cup a day and take a 5 minute screen break every hour.
+Doctor: Keep a headache diary and note down every attack.
+Doctor: If you get sudden severe headache, weakness, or loss of vision, come to the emergency immediately.
+Doctor: Please come back after 4 weeks for follow up with the reports.
+Patient: Thank you doctor.
