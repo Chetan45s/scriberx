@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ScribeRx Pitch Deck</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #14202b; }
+  .s { width: 1280px; height: 720px; padding: 56px 72px; page-break-after: always; position: relative; overflow: hidden; background: #fff; }
+  .s:last-child { page-break-after: auto; }
+  .s::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: #0f8b8d; }
+  h1 { font-size: 64px; margin: 0 0 8px; color: #0b6e70; }
+  h2 { font-size: 40px; margin: 0 0 24px; color: #0b6e70; }
+  h3 { font-size: 22px; margin: 0 0 8px; color: #0b6e70; }
+  p, li { font-size: 21px; line-height: 1.45; }
+  ul { margin: 0; padding-left: 26px; } li { margin-bottom: 8px; }
+  .tag { font-size: 26px; color: #445; max-width: 900px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+  .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+  .box { background: #f1f8f8; border-radius: 14px; padding: 20px 24px; }
+  .box p, .box li { font-size: 18.5px; }
+  .big { font-size: 46px; font-weight: 700; color: #0f8b8d; margin: 0; }
+  .foot { position: absolute; bottom: 24px; right: 40px; font-size: 14px; color: #889; }
+  table { border-collapse: collapse; width: 100%; font-size: 17.5px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #dde5ea; vertical-align: top; }
+  th { color: #0b6e70; font-size: 15px; text-transform: uppercase; letter-spacing: .5px; }
+  .flow { display: flex; gap: 10px; align-items: center; font-size: 19px; margin: 18px 0 26px; flex-wrap: wrap; }
+  .flow span { background: #0f8b8d; color: #fff; padding: 10px 14px; border-radius: 10px; }
+  .flow b { color: #0f8b8d; font-size: 24px; }
+  .note { font-size: 14px; color: #667; margin-top: 14px; }
+</style></head><body>
+
+<section class="s">
+  <div style="margin-top:110px">
+    <p style="font-size:22px;color:#0f8b8d;font-weight:600;margin:0">HEALTHCARE · AI SCRIBE</p>
+    <h1>ScribeRx</h1>
+    <p class="tag">An AI scribe for long doctor–patient consultations. It listens to the conversation in any language, then hands the doctor a pre-filled clinical note and prescription to verify in one click.</p>
+    <p style="font-size:20px;margin-top:40px">Open source · Runs locally · No API keys · <b>github.com/cbe-manastik/scriberx</b></p>
+  </div>
+  <div class="foot">Hackathon submission · 30 Nov 2026</div>
+</section>
+
+<section class="s">
+  <h2>The problem: doctors type while patients talk</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>Long consultations in <b>neurology, physiotherapy, psychiatry and pain clinics</b> run 20–45 minutes of detailed history-taking.</li>
+        <li>The doctor must capture complaints, durations, negatives, history, vitals, exam findings, diagnosis and a prescription, <b>by hand, during the conversation</b>.</li>
+        <li>Time-and-motion studies report physicians spend roughly <b>as much time or more on documentation as on direct patient care</b>.</li>
+        <li>The result: less eye contact, missed questions, incomplete notes, burnout and fewer patients seen per day.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Who feels it most</h3>
+      <p>High-volume OPDs in India, where one doctor may see 50–100 patients a day and multilingual conversations (Hindi, Marathi, Tamil, English mixed) must still become an English prescription.</p>
+      <h3 style="margin-top:16px">Why existing tools fall short</h3>
+      <p>Most AI scribes are cloud-only, English-first, priced in USD per doctor per month, and send sensitive audio to third-party APIs.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <h2>The solution: ScribeRx</h2>
+  <div class="flow"><span>🎙 Record visit</span><b>→</b><span>Whisper live transcript (any language → English)</span><b>→</b><span>Checklist ticks itself</span><b>→</b><span>Pre-filled note + Rx</span><b>→</b><span>Doctor verifies → Print</span></div>
+  <div class="cols3">
+    <div class="box"><h3>Listens</h3><p>One click starts the appointment. Speech is transcribed live by OpenAI's open-source Whisper model running locally. Non-English speech is auto-detected and translated.</p></div>
+    <div class="box"><h3>Guides</h3><p>Specialty checklists (e.g. headache: onset, site, aura, red flags, triggers, family history) tick off automatically, so no key question is missed. Doctors can add their own questions.</p></div>
+    <div class="box"><h3>Writes</h3><p>Extracts chief complaints with duration, HPI, negatives, history, allergies, vitals, examination, diagnosis, prescription (dose, frequency, duration), tests, advice and follow-up.</p></div>
+  </div>
+  <div class="box" style="margin-top:24px"><p><b>Doctor stays in control:</b> every field shows the exact sentence it came from. The doctor edits and ticks "verified" on each section, and only then can the prescription be generated. It saves an estimated 5–10 minutes of typing per long visit.</p></div>
+</section>
+
+<section class="s">
+  <h2>Working prototype (live demo)</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>3-minute neurology (migraine) consultation → full note in about 1 minute on a laptop CPU.</li>
+        <li>Correctly captured: 4 complaints with duration, 6 pertinent negatives, family history, NKDA, 5 vitals, 5 exam findings, 2 diagnoses, <b>3 drugs with dose/frequency/duration</b>, 3 investigations, 5 advice items, follow-up in 4 weeks.</li>
+        <li>Handles speech errors: misheard drug names are fuzzy-corrected ("neproxen" → Naproxen).</li>
+        <li>Speaker labels (Doctor/Patient) inferred from turn-taking, and correctable with one click.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Tech</h3>
+      <p>Python FastAPI · faster-whisper (Whisper base/small, int8 CPU) · rule-based clinical NLP (lexicons, negation scope, dosage parsing) · optional local LLM via Ollama · vanilla JS frontend · SQLite (temporary, auto-purged) · Docker Compose, port 3000.</p>
+      <h3 style="margin-top:14px">Run it</h3>
+      <p><b>docker compose up</b> → open localhost:3000. No API keys, works offline.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <h2>Who it is for and how many</h2>
+  <div class="cols">
+    <div>
+      <h3>Primary users</h3>
+      <ul>
+        <li>Specialists with long, history-heavy visits: neurologists, physiotherapists, psychiatrists, pain and rehab physicians, pediatricians.</li>
+        <li>Independent clinics and small hospitals without EMR budgets.</li>
+        <li>Later: general practitioners, telemedicine platforms, hospital OPDs.</li>
+      </ul>
+      <h3 style="margin-top:18px">Secondary users</h3>
+      <ul><li>Patients, who get a clear printed plan. Clinic owners, who get complete structured records.</li></ul>
+    </div>
+    <div class="box">
+      <h3>Market size (approximate)</h3>
+      <p class="big">~13 lakh</p><p>registered allopathic doctors in India (NMC), plus a large physiotherapy workforce.</p>
+      <p class="big" style="margin-top:10px">~10 million+</p><p>physicians worldwide. Every one of them writes notes after every visit.</p>
+      <p class="note">Beachhead: the few thousand neurologists and tens of thousands of physiotherapy and psychiatry clinics in Indian metros and tier-2 cities.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <h2>What it depends on, and what if it gets costly or stops working</h2>
+  <table>
+    <tr><th>Dependency</th><th>What we use</th><th>Risk</th><th>Our mitigation</th></tr>
+    <tr><td><b>Speech-to-text</b></td><td>Whisper (open weights, MIT) via faster-whisper, running on our own machine</td><td>None from pricing: no per-minute fees, no vendor lock-in</td><td>Swap model size (tiny→large) for the hardware. Can switch to other open ASR (e.g. IndicConformer) or a cloud API only as an option</td></tr>
+    <tr><td><b>Clinical extraction</b></td><td>Our own rule-based NLP (no AI service)</td><td>Lower recall on unusual phrasing</td><td>Optional local LLM (Ollama, Llama 3.2) adds missed items. Every item is doctor-verified</td></tr>
+    <tr><td><b>LLM (optional)</b></td><td>Local Ollama, no keys</td><td>If absent or slow</td><td>App works fully without it. Can plug in any hosted LLM later if cheaper</td></tr>
+    <tr><td><b>Compute</b></td><td>Laptop CPU (GPU optional)</td><td>Slow old PCs</td><td>Chunked streaming, int8 quantised model, ~3× faster than real time with base</td></tr>
+    <tr><td><b>Storage</b></td><td>SQLite, temporary</td><td>Data privacy</td><td>Audio never leaves the clinic. Demo data auto-purges. Production would add encryption and ABDM-compliant EMR export</td></tr>
+  </table>
+  <p style="font-size:19px;margin-top:16px"><b>Key point:</b> no paid API sits on the critical path. If any external service raises prices or shuts down, ScribeRx keeps working.</p>
+</section>
+
+<section class="s">
+  <h2>Launch plan: first users and growth</h2>
+  <div class="cols">
+    <div>
+      <h3>First 50 users (months 0–3)</h3>
+      <ul>
+        <li>Pilot with neurologists and physiotherapists in our network. Sit in clinics, measure minutes saved per visit and note completeness.</li>
+        <li>Free for pilot doctors in exchange for feedback and testimonials.</li>
+        <li>Build specialty packs from real usage: neurology, physio, psychiatry.</li>
+      </ul>
+      <h3 style="margin-top:16px">Growth (months 3–12)</h3>
+      <ul>
+        <li>Doctor-to-doctor referrals, IMA/IAP chapter meetups and CME talks.</li>
+        <li>Partnerships with clinic-management and EMR vendors (white-label scribe).</li>
+        <li>ABDM integration so notes flow into national health records.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Business model</h3>
+      <ul>
+        <li><b>Freemium:</b> free local version for individual doctors.</li>
+        <li><b>Pro:</b> ~₹999–1,999 per doctor per month for multi-device sync, custom templates, letterhead Rx, EMR export.</li>
+        <li><b>Clinic / hospital:</b> on-premise licence with GPU server, analytics and support.</li>
+      </ul>
+      <h3 style="margin-top:16px">Success metrics</h3>
+      <ul><li>Minutes saved per visit · % of fields accepted without edits · weekly active doctors</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <h2>Roadmap and the ask</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li><b>Finale build:</b> true speaker diarization, Indian-language ASR tuning, full-visit re-transcription with a larger model after the visit.</li>
+        <li>Medical NER + ICD-10/SNOMED coding, drug-interaction and allergy alerts.</li>
+        <li>Patient summary in the patient's own language (WhatsApp / print).</li>
+        <li>Mobile app for on-the-go consults. EMR / ABDM export.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Why we win</h3>
+      <ul>
+        <li>Privacy-first and offline-capable: audio never leaves the clinic.</li>
+        <li>Multilingual from day one, for India's mixed-language consultations.</li>
+        <li>Near-zero running cost per visit, with no API fees.</li>
+        <li>Doctor-in-the-loop design with evidence for every field, which builds trust.</li>
+      </ul>
+    </div>
+  </div>
+  <p style="font-size:24px;margin-top:40px"><b>ScribeRx lets the doctor talk to the patient while it does the writing.</b><br/>Code: github.com/cbe-manastik/scriberx</p>
+  <p class="note">Prototype. Not a medical device. All output is reviewed and confirmed by the treating clinician.</p>
+</section>
+</body></html>
