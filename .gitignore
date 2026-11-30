@@ -5,3 +5,4 @@ __pycache__/
 backend/data/
 .pytest_cache/
 *.log
+demo/

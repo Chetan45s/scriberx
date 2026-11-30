@@ -303,7 +303,7 @@ def _normalize(text: str) -> str:
 
 
 def _guess_speaker(text: str) -> str:
-    low = text.lower()
+    low = re.sub(r"[,!]", "", text.lower())
     if text.strip().endswith("?"):
         return "doctor"
     doctor_markers = ["i'll prescribe", "i will prescribe", "i am prescribing", "let me examine", "on examination",
@@ -688,9 +688,11 @@ def extract_diagnosis(sents: list[Sentence]) -> list[dict]:
 
 def _parse_rx_segment(seg: str) -> dict:
     dose = ""
-    m = re.search(r"(\d+(?:\.\d+)?)\s*(mg|mcg|microgram|g|gram|ml|units?|iu)\b", seg)
+    m = re.search(r"(\d+(?:\.\d+)?)\s*(milligrams?|micrograms?|millilit(?:er|re)s?|grams?|mg|mcg|ml|units?|iu|g)\b", seg)
     if m:
-        unit = {"microgram": "mcg", "gram": "g"}.get(m.group(2), m.group(2))
+        u = m.group(2)
+        unit = ("mg" if u.startswith("milligram") else "mcg" if u.startswith("microgram")
+                else "ml" if u.startswith("millilit") else "g" if u.startswith("gram") else u)
         dose = f"{m.group(1)} {unit}"
     form = ""
     fm = re.search(r"\b(tablet|tab|capsule|cap|syrup|injection|sachet|drops|spray|nasal spray|ointment|gel)\b", seg)

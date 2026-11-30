@@ -72,7 +72,8 @@ textarea { resize: vertical; min-height: 60px; }
 .empty { margin: auto; text-align: center; color: var(--muted); max-width: 330px; }
 .empty .big-ico { font-size: 40px; }
 .empty-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
-.line { display: flex; gap: 8px; align-items: flex-start; animation: fadein .3s ease; }
+.line { display: flex; gap: 8px; align-items: flex-start; }
+.line.new { animation: fadein .3s ease; }
 @keyframes fadein { from { opacity: 0; transform: translateY(4px); } }
 .who { flex: none; font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 6px; cursor: pointer; user-select: none; width: 64px; text-align: center; }
 .who.doctor { background: var(--blue-soft); color: #2559a5; }

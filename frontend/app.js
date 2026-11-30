@@ -86,13 +86,15 @@
   // ---------------------------------------------------------------- transcript
   const label = { doctor: "Doctor", patient: "Patient", unknown: "Speaker" };
   function renderTranscript() {
+    renderTranscript.seen ||= new Set();
     const box = $("#transcript");
     $("#emptyState").classList.toggle("hidden", S.lines.length > 0);
     box.querySelectorAll(".line").forEach((n) => n.remove());
     const frag = document.createDocumentFragment();
     for (const l of S.lines) {
       const d = document.createElement("div");
-      d.className = "line" + (l.pending ? " pending" : "");
+      d.className = "line" + (l.pending ? " pending" : "") + (renderTranscript.seen.has(l.id) ? "" : " new");
+      if (!l.pending) renderTranscript.seen.add(l.id);
       d.dataset.id = l.id;
       const showOrig = l.english && l.text && l.english !== l.text;
       d.innerHTML = `<span class="who ${l.speaker}" title="Click to change speaker">${label[l.speaker]}</span>

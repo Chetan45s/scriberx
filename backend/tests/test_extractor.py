@@ -65,3 +65,10 @@ def test_negation_scope():
 def test_empty_transcript():
     n = extractor.extract("")
     assert n["chief_complaints"] == [] and n["prescription"] == []
+
+
+def test_spelled_out_units_from_whisper():
+    n = extractor.extract("Doctor: I am prescribing propranolol 20 milligrams twice a day for three months.")
+    r = n["prescription"][0]
+    assert (r["drug"], r["dose"], r["duration"]) == ("Propranolol", "20 mg", "3 months")
+    assert extractor.assign_speakers(["Any fever?", "No.", "Thank you, Doctor."])[-1] == "patient"
