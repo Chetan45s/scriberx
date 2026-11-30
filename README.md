@@ -32,7 +32,7 @@
 
 ### Docker (recommended)
 ```bash
-git clone <this repo> && cd <repo>
+git clone https://github.com/Chetan45s/scriberx && cd scriberx
 docker compose up --build
 # open http://localhost:3000
 ```
